@@ -1,0 +1,257 @@
+/* =========================================================
+   main.css - Shared base styles for case-study pages
+   Accent theme: #FF8800 (orange)
+   ========================================================= */
+:root {
+    --accent: #FF8800;
+    --accent-hover: #FF9922;
+    --accent-dark: #CC6600;
+    --accent-light: rgba(255, 136, 0, 0.1);
+    --text-heading: #333;
+    --text-body: #444;
+    --text-mid: #555;
+    --text-muted: #888;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Rajdhani', 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+    color: var(--text-heading);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.panel {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    animation: slideInUp 0.8s ease;
+}
+
+header {
+    margin-bottom: 2rem;
+    animation: fadeInDown 0.6s ease;
+}
+
+h1 {
+    color: var(--accent);
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+h1:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--accent);
+    animation: expandWidth 0.8s ease 0.3s forwards;
+}
+
+.lead {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    animation: fadeIn 0.8s ease 0.2s both;
+}
+
+h2 {
+    color: var(--text-heading);
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 0.5rem;
+    animation: slideInLeft 0.6s ease;
+}
+
+h5 {
+    color: var(--accent-dark);
+    font-size: 1.05rem;
+    margin: 1.25rem 0 0.5rem;
+}
+
+section {
+    margin-bottom: 1.5rem;
+    animation: fadeInScale 0.7s ease;
+}
+
+ul {
+    margin-left: 1.5rem;
+}
+
+li {
+    margin-bottom: 0.8rem;
+    line-height: 1.6;
+    animation: slideInLeft 0.6s ease;
+    animation-fill-mode: both;
+}
+
+li:nth-child(1) { animation-delay: 0.1s; }
+li:nth-child(2) { animation-delay: 0.2s; }
+li:nth-child(3) { animation-delay: 0.3s; }
+li:nth-child(4) { animation-delay: 0.4s; }
+
+p {
+    line-height: 1.8;
+    color: var(--text-body);
+    margin-bottom: 1rem;
+}
+
+strong {
+    color: var(--text-heading);
+}
+
+picture {
+    display: block;
+    margin: 2rem 0;
+    animation: fadeInScale 0.8s ease;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+img:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #eee;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    animation: fadeIn 0.8s ease 0.5s both;
+}
+
+.btn-inline {
+    display: inline-block;
+    padding: 0.55rem 0.95rem;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    margin: 0.2rem;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-inline:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(255, 136, 0, 0.3);
+}
+
+.tech-tag {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin: 0.25rem 0.25rem 0.25rem 0;
+    font-weight: 600;
+    animation: bounceIn 0.6s ease;
+}
+
+.highlight-box {
+    background: linear-gradient(135deg, rgba(255, 136, 0, 0.1) 0%, rgba(255, 136, 0, 0.05) 100%);
+    border-left: 4px solid var(--accent);
+    padding: 1.2rem;
+    margin: 1.5rem 0;
+    border-radius: 6px;
+    animation: slideInLeft 0.7s ease;
+    transition: all 0.3s ease;
+}
+
+.highlight-box:hover {
+    transform: translateX(8px);
+    box-shadow: 0 6px 16px rgba(255, 136, 0, 0.15);
+}
+
+.highlight-box h2 {
+    border-bottom-color: transparent;
+    margin-top: 0;
+}
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    50% { transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes expandWidth {
+    to { width: 100%; }
+}
+
+@media (max-width: 768px) {
+    .panel { padding: 1.5rem; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.3rem; }
+    header p { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+}

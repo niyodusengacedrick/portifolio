@@ -1,0 +1,120 @@
+/* =========================================================
+   project-enhanced.css - Pixel background & enhanced pages
+   Used by pages with body class="project-page"
+   ========================================================= */
+:root {
+    --theme-primary: #FF8800;
+    --theme-primary-dark: #CC6600;
+    --theme-primary-light: #FFB366;
+    --theme-secondary: #5a4a42;
+    --theme-accent: #c19a8b;
+}
+
+body.project-page {
+    min-height: 100vh;
+    margin: 0;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.background-container {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f5f5f5 0%, #fafafa 100%);
+}
+
+.pixel-grid {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-wrap: wrap;
+    opacity: 0.1;
+}
+
+.pixel {
+    width: 16px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    transition: background-color 0.3s ease;
+}
+
+.pixel.pixel-active {
+    background: rgba(255, 255, 255, 0.6) !important;
+}
+
+.pixel-rain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.rain-pixel {
+    position: absolute;
+    top: -20px;
+    animation-name: pixelFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    opacity: 0.6;
+}
+
+@keyframes pixelFall {
+    0% { transform: translateY(0); opacity: 0; }
+    10% { opacity: 0.7; }
+    100% { transform: translateY(110vh); opacity: 0.4; }
+}
+
+.controls {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.control-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover {
+    background: var(--theme-primary);
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--theme-primary);
+    color: #fff;
+    padding: 0.6rem 1rem;
+    border-radius: 0 0 6px 0;
+    text-decoration: none;
+    z-index: 200;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+body.project-page main,
+body.project-page .panel {
+    position: relative;
+    z-index: 1;
+}

@@ -1,0 +1,138 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cedrick Niyodusenga - Full-Stack Web Developer</title>
+    <meta name="description" content="Niyodusenga Cedrick is a full-stack web developer specializing in React and Node.js, building scalable, user-focused web applications with clean architecture and modern APIs.">
+    <meta name="keywords" content="Niyodusenga Cedrick, web developer, full-stack developer, React, Node.js, TypeScript, Express, MongoDB, REST APIs, Rwanda">
+    <meta name="author" content="Niyodusenga Cedrick">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://niyodusengacedric.vercel.app/">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Niyodusenga Cedrick - Full-Stack Web Developer">
+    <meta property="og:title" content="Cedrick Niyodusenga - Full-Stack Web Developer">
+    <meta property="og:description" content="Full-Stack Web Developer specializing in React and Node.js. I design and develop scalable, user-focused web applications.">
+    <meta property="og:url" content="https://niyodusengacedric.vercel.app/">
+    <meta property="og:image" content="https://niyodusengacedric.vercel.app/images/profile.png">
+    <meta property="og:locale" content="en_US">
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cedrick Niyodusenga - Full-Stack Web Developer">
+    <meta name="twitter:description" content="Full-Stack Web Developer specializing in React and Node.js.">
+    <meta name="twitter:image" content="https://niyodusengacedric.vercel.app/images/profile.png">
+    <meta name="theme-color" content="#ff6b35">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .tooltip {
+            position: absolute;
+            background: #333;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .tooltip.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-icons">
+            <a href="index.html" class="nav-icon" title="Home"><i class="fas fa-home"></i></a>
+            <a href="about.html" class="nav-icon" title="About"><i class="fas fa-user"></i></a>
+            <a href="projects.html" class="nav-icon" title="Projects"><i class="fas fa-folder"></i></a>
+            <a href="contact.html" class="nav-icon" title="Contact"><i class="fas fa-envelope"></i></a>
+            <a href="https://www.instagram.com/ce_d_r_o/#" class="nav-icon" title="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://github.com/niyodusengacedrick" class="nav-icon" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-content">
+                <div class="left-section">
+                    <h1 class="name">Cedrick Niyodusenga</h1>
+                    <h2 class="title">Full-Stack Web Developer specializing in React and Node.js</h2>
+                    <p class="description">
+                        I design and develop scalable, user-focused web applications with clean architecture, 
+                        modern APIs, and attention to performance and usability.
+                    </p>
+                    <div class="tech-stack">
+                        <span data-description="Background & Inspiration">React</span>
+                        <span data-description="Professional Role & Experience">TypeScript</span>
+                        <span data-description="Mission & Goals">Node.js</span>
+                        <span data-description="Commitment to Empowerment">Express</span>
+                        <span data-description="Passions & Values">MongoDB</span>
+                        <span data-description="Professional Development">REST APIs</span>
+                    </div>
+                    <div class="buttons">
+                        <a href="projects.html" class="btn btn-primary">See Projects</a>
+                        <button class="btn btn-outline">Download Resume (PDF)</button>
+                        <button class="btn btn-outline">Hire Me</button>
+                    </div>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="checkmark">✓</span>
+                            <span class="stat-text">10+ Completed Projects</span>
+                        </div>
+                        <div class="tech-icons">
+                            <i class="fab fa-react" title="React"></i>
+                            <i class="fab fa-node-js" title="Node.js"></i>
+                            <i class="fas fa-database" title="MongoDB"></i>
+                            <i class="fab fa-git-alt" title="Git"></i>
+                            <i class="fab fa-docker" title="Docker"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-section">
+                    <div class="image-container">
+                        <img src="images/profile.png" alt="Cedrick Niyodusenga">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" title="Toggle Theme" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <script>
+        // Create tooltip element
+        const tooltip = document.createElement('div');
+        tooltip.className = 'tooltip';
+        document.body.appendChild(tooltip);
+
+        // Get all tech stack items
+        const techItems = document.querySelectorAll('.tech-stack span');
+
+        techItems.forEach(item => {
+            item.addEventListener('mouseenter', (e) => {
+                const description = item.getAttribute('data-description');
+                tooltip.textContent = description;
+                tooltip.classList.add('show');
+                
+                const rect = item.getBoundingClientRect();
+                tooltip.style.left = rect.left + (rect.width / 2) - (tooltip.offsetWidth / 2) + 'px';
+                tooltip.style.top = rect.top - tooltip.offsetHeight - 10 + 'px';
+            });
+
+            item.addEventListener('mouseleave', () => {
+                tooltip.classList.remove('show');
+            });
+        });
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>
+
